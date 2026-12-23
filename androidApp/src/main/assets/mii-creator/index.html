@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Wiiwicket</title>
+    <meta name="author" content="louis" />
+    <link rel="icon" href="./assets/images/favicon.ico" />
+    <meta
+      name="description"
+      content="Create, edit, render, and import Miis offline with Wiiwicket."
+    />
+    <meta
+      name="keywords"
+      content="Wiiwicket, Mii, Mii editor, offline app, FFL, Wii U, 3DS"
+    />
+    <meta name="theme-color" content="#484848" />
+    <link rel="stylesheet" href="dist/main.css" />
+    <style>
+      html,
+      body {
+        background-color: white !important;
+      }
+      @media (prefers-color-scheme: dark) {
+        html,
+        body {
+          background-color: black !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="app-loading-screen"
+      class="app-loading-screen active"
+      role="status"
+      aria-live="polite"
+      aria-hidden="false"
+    >
+      <div class="app-loading-card">
+        <div class="app-loading-logo" aria-hidden="true">W</div>
+        <h1>Wiiwicket</h1>
+        <p data-loader-message>Loading your Mii app…</p>
+        <div class="app-loading-spinner" aria-hidden="true"></div>
+      </div>
+    </div>
+    <script>
+      const global = {};
+      const process = { env: { NODE_DEBUG: false } };
+    </script>
+    <script type="module" src="dist/main.js"></script>
+  </body>
+</html>
