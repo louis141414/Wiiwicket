@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.Dp
 fun AvatarCanvas(
     avatar: AvatarData,
     modifier: Modifier = Modifier,
-    size: Dp = Dp(300u)
+    size: Dp = Dp(300f)
 ) {
     Canvas(modifier = modifier.size(size)) {
         drawAvatar(avatar, size.toPx())

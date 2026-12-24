@@ -12,10 +12,20 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun AvatarEditorScreen(
+    repository: AvatarRepository? = null,
+    initialAvatar: AvatarData? = null,
+    onAvatarSaved: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-    var avatar by remember { mutableStateOf(AvatarData()) }
+    var avatar by remember {
+        mutableStateOf(initialAvatar ?: AvatarData())
+    }
     var selectedTab by remember { mutableStateOf(0) }
+    var showSaveDialog by remember { mutableStateOf(false) }
+    var showExportDialog by remember { mutableStateOf(false) }
+    var showImportDialog by remember { mutableStateOf(false) }
+    var avatarName by remember { mutableStateOf("") }
+    var importCode by remember { mutableStateOf("") }
     
     val tabs = listOf("Face", "Hair", "Eyes", "Mouth", "Extras")
     
@@ -45,12 +55,40 @@ fun AvatarEditorScreen(
         
         Spacer(modifier = Modifier.height(16.dp))
         
-        // Randomize Button
-        Button(
-            onClick = { avatar = AvatarData.random() },
-            modifier = Modifier.fillMaxWidth()
+        // Action Buttons Row
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text("Randomize")
+            Button(
+                onClick = { avatar = AvatarData.random() },
+                modifier = Modifier.weight(1f)
+            ) {
+                Text("Random")
+            }
+            
+            Button(
+                onClick = { showExportDialog = true },
+                modifier = Modifier.weight(1f)
+            ) {
+                Text("Export")
+            }
+            
+            Button(
+                onClick = { showImportDialog = true },
+                modifier = Modifier.weight(1f)
+            ) {
+                Text("Import")
+            }
+            
+            if (repository != null) {
+                Button(
+                    onClick = { showSaveDialog = true },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("Save")
+                }
+            }
         }
         
         Spacer(modifier = Modifier.height(16.dp))
@@ -80,6 +118,107 @@ fun AvatarEditorScreen(
             4 -> ExtrasControls(avatar, { avatar = it })
         }
     }
+    
+    // Save Dialog
+    if (showSaveDialog && repository != null) {
+        AlertDialog(
+            onDismissRequest = { showSaveDialog = false },
+            title = { Text("Save Avatar") },
+            text = {
+                OutlinedTextField(
+                    value = avatarName,
+                    onValueChange = { avatarName = it },
+                    label = { Text("Avatar Name") },
+                    modifier = Modifier.fillMaxWidth()
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        if (avatarName.isNotBlank()) {
+                            repository.saveAvatar(avatar, avatarName)
+                            avatarName = ""
+                            showSaveDialog = false
+                            onAvatarSaved?.invoke()
+                        }
+                    }
+                ) {
+                    Text("Save")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showSaveDialog = false }) {
+                    Text("Cancel")
+                }
+            }
+        )
+    }
+    
+    // Export Dialog
+    if (showExportDialog) {
+        val encoded = AvatarEncoder.encode(avatar)
+        AlertDialog(
+            onDismissRequest = { showExportDialog = false },
+            title = { Text("Export Avatar") },
+            text = {
+                Column {
+                    Text("Scan this code or share the text:")
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        encoded,
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text("QR Code: [To be implemented]")
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showExportDialog = false }) {
+                    Text("Close")
+                }
+            }
+        )
+    }
+    
+    // Import Dialog
+    if (showImportDialog) {
+        AlertDialog(
+            onDismissRequest = { showImportDialog = false },
+            title = { Text("Import Avatar") },
+            text = {
+                OutlinedTextField(
+                    value = importCode,
+                    onValueChange = { importCode = it },
+                    label = { Text("Paste avatar code") },
+                    modifier = Modifier.fillMaxWidth(),
+                    minLines = 2
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        val decoded = AvatarEncoder.decode(importCode)
+                        if (decoded != null) {
+                            avatar = decoded
+                            importCode = ""
+                            showImportDialog = false
+                        }
+                    }
+                ) {
+                    Text("Import")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    importCode = ""
+                    showImportDialog = false
+                }) {
+                    Text("Cancel")
+                }
+            }
+        )
+    }
 }
 
 @Composable
@@ -90,7 +229,7 @@ fun FaceControls(avatar: AvatarData, onAvatarChange: (AvatarData) -> Unit) {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(FaceShape.values.toList()) { shape ->
+            items(FaceShape.values()) { shape ->
                 FilterChip(
                     selected = avatar.faceShape == shape,
                     onClick = { onAvatarChange(avatar.copy(faceShape = shape)) },
@@ -128,7 +267,7 @@ fun HairControls(avatar: AvatarData, onAvatarChange: (AvatarData) -> Unit) {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(HairStyle.values.toList()) { style ->
+            items(HairStyle.values()) { style ->
                 FilterChip(
                     selected = avatar.hairStyle == style,
                     onClick = { onAvatarChange(avatar.copy(hairStyle = style)) },
@@ -166,7 +305,7 @@ fun EyesControls(avatar: AvatarData, onAvatarChange: (AvatarData) -> Unit) {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(EyeStyle.values.toList()) { style ->
+            items(EyeStyle.values()) { style ->
                 FilterChip(
                     selected = avatar.eyeStyle == style,
                     onClick = { onAvatarChange(avatar.copy(eyeStyle = style)) },
@@ -200,7 +339,7 @@ fun EyesControls(avatar: AvatarData, onAvatarChange: (AvatarData) -> Unit) {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(EyebrowStyle.values.toList()) { style ->
+            items(EyebrowStyle.values()) { style ->
                 FilterChip(
                     selected = avatar.eyebrowStyle == style,
                     onClick = { onAvatarChange(avatar.copy(eyebrowStyle = style)) },
@@ -219,7 +358,7 @@ fun MouthControls(avatar: AvatarData, onAvatarChange: (AvatarData) -> Unit) {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(MouthStyle.values.toList()) { style ->
+            items(MouthStyle.values()) { style ->
                 FilterChip(
                     selected = avatar.mouthStyle == style,
                     onClick = { onAvatarChange(avatar.copy(mouthStyle = style)) },
@@ -238,7 +377,7 @@ fun ExtrasControls(avatar: AvatarData, onAvatarChange: (AvatarData) -> Unit) {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(GlassesStyle.values.toList()) { style ->
+            items(GlassesStyle.values()) { style ->
                 FilterChip(
                     selected = avatar.glassesStyle == style,
                     onClick = { onAvatarChange(avatar.copy(glassesStyle = style)) },
@@ -253,7 +392,7 @@ fun ExtrasControls(avatar: AvatarData, onAvatarChange: (AvatarData) -> Unit) {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(FacialHairStyle.values.toList()) { style ->
+            items(FacialHairStyle.values()) { style ->
                 FilterChip(
                     selected = avatar.facialHairStyle == style,
                     onClick = { onAvatarChange(avatar.copy(facialHairStyle = style)) },

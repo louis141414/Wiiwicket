@@ -29,6 +29,16 @@ The following notices are included in `licenses/`:
 Other build-time dependencies retain the licence metadata in their npm package
 manifests. Sentry is disabled in Wiiwicket configuration.
 
+## Optional online lookup service
+
+The optional NNID/PNID lookup restores the original project's third-party
+archive integration at `https://mii-unsecure.ariankordi.net`. It is not an
+official Nintendo service and is not bundled in the APK. Internet access,
+the service's availability, and its terms and privacy practices apply when
+that feature is used. Online QR image URLs are fetched only from the URL you
+enter. Browser-based downloads remain subject to the destination site's CORS
+policy; Android includes a native download fallback for those hosts.
+
 ## Nintendo and Mii assets
 
 Wiiwicket is not affiliated with Nintendo. Nintendo names, marks, Mii data,

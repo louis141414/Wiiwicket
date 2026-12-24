@@ -343,6 +343,20 @@
   border-top-color: #57c7ff;
 }
 
+:root[data-theme=wiiu] .mii-library .library-sidebar .settings-button {
+  overflow: hidden !important;
+  border: 2px solid #bcbcbc !important;
+  border-radius: 50% !important;
+  background: linear-gradient(#d1d1d1 5%, #ffffff 100%) !important;
+}
+:root[data-theme=wiiu] .mii-library .library-sidebar .settings-button::before {
+  display: none !important;
+}
+:root[data-theme=wiiu] .mii-library .library-sidebar .settings-button svg {
+  position: relative;
+  z-index: 1;
+}
+
 @font-face {
   font-family: "NTLG";
   src: url("../assets/fonts/NTLG.woff2");
@@ -1344,13 +1358,10 @@ select[type=checkbox]:checked {
   width: 72px;
   height: 72px;
   margin: 0 auto;
-  display: grid;
-  place-items: center;
+  display: block;
+  object-fit: cover;
   border-radius: 20px;
-  background: var(--selection-color);
-  color: #fff;
-  font-size: 2.5rem;
-  font-weight: 700;
+  background: transparent;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 

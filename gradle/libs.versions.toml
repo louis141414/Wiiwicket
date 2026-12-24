@@ -1,5 +1,5 @@
 [versions]
-agp = "9.3.1"
+agp = "9.5.3"
 android-compileSdk = "37"
 android-compileSdkMinor = "1"
 android-minSdk = "24"
@@ -28,6 +28,7 @@ compose-uiTooling = { module = "org.jetbrains.compose.ui:ui-tooling", version.re
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlinx-coroutinesSwing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
 wrappers-browser = { module = "org.jetbrains.kotlin-wrappers:kotlin-browser", version.ref = "kotlin-wrappers" }
+androidx-webkit = { module = "androidx.webkit:webkit", version = "1.13.0" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

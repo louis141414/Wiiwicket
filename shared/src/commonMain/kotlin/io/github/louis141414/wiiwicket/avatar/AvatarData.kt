@@ -109,7 +109,8 @@ object EyeColors {
     )
 }
 
-// Data class representing a complete avatar/Mii data class AvatarData(
+// Data class representing a complete avatar/Mii
+data class AvatarData(
     val faceShape: FaceShape = FaceShape.ROUND,
     val skinColor: Color = SkinTones.values[0],
     val hairStyle: HairStyle = HairStyle.SHORT,
@@ -124,16 +125,16 @@ object EyeColors {
     companion object {
         fun random(): AvatarData {
             return AvatarData(
-                faceShape = FaceShape.values.random(),
+                faceShape = FaceShape.values().random(),
                 skinColor = SkinTones.values.random(),
-                hairStyle = HairStyle.values.random(),
+                hairStyle = HairStyle.values().random(),
                 hairColor = HairColors.values.random(),
-                eyeStyle = EyeStyle.values.random(),
+                eyeStyle = EyeStyle.values().random(),
                 eyeColor = EyeColors.values.random(),
-                eyebrowStyle = EyebrowStyle.values.random(),
-                mouthStyle = MouthStyle.values.random(),
-                glassesStyle = GlassesStyle.values.random(),
-                facialHairStyle = FacialHairStyle.values.random()
+                eyebrowStyle = EyebrowStyle.values().random(),
+                mouthStyle = MouthStyle.values().random(),
+                glassesStyle = GlassesStyle.values().random(),
+                facialHairStyle = FacialHairStyle.values().random()
             )
         }
     }
