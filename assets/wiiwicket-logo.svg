@@ -1,0 +1,21 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Wiiwicket logo</title>
+  <defs>
+    <linearGradient id="bg" x1="70" y1="45" x2="445" y2="475" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#536DFE"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <filter id="shadow" x="36" y="36" width="440" height="440" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#27324A" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)" filter="url(#shadow)"/>
+  <circle cx="256" cy="256" r="184" stroke="white" stroke-opacity=".14" stroke-width="4"/>
+  <path d="M116 142L174 370L256 250L338 370L396 142" stroke="white" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="282" r="60" fill="#FFD166" stroke="white" stroke-width="12"/>
+  <circle cx="236" cy="270" r="8" fill="#27324A"/>
+  <circle cx="276" cy="270" r="8" fill="#27324A"/>
+  <path d="M236 302Q256 318 276 302" stroke="#27324A" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="116" cy="142" r="12" fill="#67E8F9"/>
+  <circle cx="396" cy="142" r="12" fill="#67E8F9"/>
+</svg>
